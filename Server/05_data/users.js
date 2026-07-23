@@ -36,6 +36,7 @@
  *  }
  */
 
+import logger from "../102_utils/log.js";
 import User from "../103_models/user.js";
 
 
@@ -64,10 +65,10 @@ export async function createUser({ userid, passwordHash, name, nickName, email }
 }
 
 // 회원가입 및 아이디 중복 확인용
-export async function findByUserid(userid) {
-  return User.findOne({ userid })
-    .select("_id")
-}
+// export async function findByUserid(userid) {
+//   return User.findOne({ userid })
+//     .select("_id")
+// }
 
 // 이메일로 회원 중복확인
 export async function findByEmail(email) {
@@ -167,6 +168,9 @@ export async function findByIdIncludePassword(id) {
  * - 수정된 사용자 정보
  */
 export async function updateById(id, updateData) {
+  logger("/05_data/users.js updateById",
+    `updateData: ${JSON.stringify(updateData)}`
+  )
   return await User.findByIdAndUpdate(
     id,
     {

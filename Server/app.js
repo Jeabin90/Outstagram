@@ -13,18 +13,18 @@ const app = express()
 app.use(
     cors({
         origin: `http://${config.client.address}:${config.client.port}`,
-        methods: ["GET", "POST", "PUT", "DELETE"],
-        allowedHeaders: ["Content-Type"]
+        // methods: ["GET", "POST", "PUT", "DELETE"],
+        // allowedHeaders: ["Content-Type"]
     })
 )
 
 app.use(express.json())
-app.use("/api", ApiRouter)
-
 morgan.token("currTime", () => {
     return currTime()
 })
 app.use(morgan("[:currTime] :http-version :method :url \nstatus\: :status\nremote-addr\: :remote-addr\nrequestContentType\: :req[content-type]\nresponseContentType\::res[content-type]"))
+app.use("/api", ApiRouter)
+
 
 // 정적 파일 경로 열어주기
 app.use("/uploads", express.static("00_public/uploads"))
@@ -42,6 +42,5 @@ connectDB().then(() => {
         logger("/app.js",
             `Outstagram Server Activate... [origin=http://${config.host.address}:${config.host.port}]
 [allowed Origin=http://${config.client.address}:${config.client.port}]`)
-        console.log("")
     })
 }).catch(console.error)
